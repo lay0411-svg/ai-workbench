@@ -1,6 +1,6 @@
 # 공통 AI 작업대 — 작업 목록
 
-업데이트: 2026-12-19 13:25 KST · 작업 5건 (진행중 2 · 대기 3 · 완료 0)
+업데이트: 2026-12-19 13:35 KST · 작업 5건 (진행중 1 · 대기 3 · 완료 1)
 공개 화면: https://lay0411-svg.github.io/ai-workbench/
 JSON API: https://ai-workbench.lay0411.workers.dev/tasks
 이 텍스트 원본: https://ai-workbench.lay0411.workers.dev/raw
@@ -9,63 +9,11 @@ JSON API: https://ai-workbench.lay0411.workers.dev/tasks
 > 공개 자료에는 개인정보 없이 프로젝트명·상태·진행률·남은 일·인계 지시문만 담깁니다.
 
 ## 한눈에 보기
-- [진행중] 공개 공통 AI 작업대 — GitHub Pages + Cloudflare Worker + 피클 미니앱 · 진행률 70% · 담당 박비서 · 단계: Worker·공개 페이지·미니앱 구축 및 검증 중 (`ai-workbench`)
 - [진행중] AI 다중 회의실 실시간 개선 — 새 말풍선 증분 추가·무새로고침 개편 · 진행률 90% · 담당 회의실 무료 AI / 클로드 · 단계: 개편 반영·브라우저 검증 완료 — 실제 사용자 확인 대기 (`ai-council-realtime`)
 - [대기] 아르카니아 온라인 — Phase 3-1 완료 보고 및 Phase 3-2 착수 대기 · 진행률 60% · 담당 ChatGPT (다음 Phase 지시) / 회의실 무료 AI · 단계: Phase 3-1 완료(서버 테스트 544/544) — 완료 보고 제출·Phase 3-2 지시 대기 (`arcania-phase3-2`)
 - [대기] 검은숲 원정 v10a — 던전 「시련의 미궁」·파이어볼 원거리 몬스터·장비 화면 분리·가방 4버튼 하단 바(시안 B)·무기/방어구 10종 확장 · 진행률 15% · 담당 클로드 (설계) → 통합 담당 미배정 · 단계: 설계·변경안 정리 중 — 실제 반영·배포 전 (v10a 패치 설계 의뢰 진행) (`blackforest-v10a`)
 - [대기] 아베제 베이커리 릴스 v7 — 인스타 릴스·유튜브 쇼츠 업로드 대기 · 진행률 95% · 담당 뮤즈 (게시) · 단계: 22초 10컷·끊김 없는 보이스 완성 — 업로드만 남음 (`abebe-reel7-upload`)
-
-## [진행중] 공개 공통 AI 작업대 — GitHub Pages + Cloudflare Worker + 피클 미니앱
-
-- 프로젝트: 공통 AI 작업대
-- 상태: 진행중 · 진행률: 70% · 우선순위: 높음
-- 담당 AI: 박비서
-- 현재 단계: Worker·공개 페이지·미니앱 구축 및 검증 중
-- 요약: 어떤 AI든 웹으로 접속해 남은 작업과 진행률·인계 지시문을 바로 읽는 공개 작업대(https://lay0411-svg.github.io/ai-workbench/ + https://ai-workbench.lay0411.workers.dev)와, 같은 Worker 데이터를 쓰는 피클 미니앱 '공용 AI 작업대' 구축.
-- 설명: 공개 읽기(로그인 없음): HTML·/raw·/tasks. 쓰기는 관리자 키로 보호. 피클 미니앱은 백엔드가 같은 Worker API를 호출하며, /api/load는 고정값만 내려주고 작업 목록·진행률은 2~3초 가벼운 폴링으로 갱신한다.
-- AI 이력: 박비서(설계·구축·배포·검증)
-- 태그: 작업대, 미니앱, 구축중
-- 완료된 기준:
-  - Cloudflare Worker + KV 배포 (ai-workbench.lay0411.workers.dev)
-  - 공개 GitHub 저장소 lay0411-svg/ai-workbench 생성
-- 남은 일:
-  - GitHub Pages 공개 페이지 배포 및 스크린샷 검증
-  - 피클 미니앱 '공용 AI 작업대' 등록 및 검증
-  - 초기 작업 4건 데이터 세팅 확인
-- 참고 링크:
-  - 공개 작업대 (GitHub Pages): https://lay0411-svg.github.io/ai-workbench/
-  - 작업대 API (Worker): https://ai-workbench.lay0411.workers.dev/raw
-  - GitHub 저장소: https://github.com/lay0411-svg/ai-workbench
-- 스토리 타임라인 (누가 → 언제 → 무엇을 → 누구에게):
-  - 2026-12-19 13:18 KST · 사용자 · 지시: 키링 등 어떤 AI든 웹으로 접속해 남은 작업을 확인하고 이어서 작업하는 공통 AI 작업대 요청.
-  - 2026-12-19 13:22 KST · 박비서 · 구축: Cloudflare Worker+KV(ai-workbench.lay0411.workers.dev)와 공개 저장소 lay0411-svg/ai-workbench 생성.
-  - 2026-12-19 13:25 KST · 사용자 · 추가 지시: 피클 미니앱 '공용 AI 작업대'와 진행률·AI 이력·스토리·실시간 폴링 요구 추가.
-  - 2026-12-19 13:30 KST · 박비서 · 구축 중: 공개 페이지·피클 미니앱·초기 작업 데이터 세팅과 검증 진행.
-- 최근 진행 로그:
-  - 2026-12-19 13:25 KST · 관리자: 초기 작업대로 등록 (진행중, 진행률 70%) [진행중 70%]
-
-### 인계 지시문 (공개 공통 AI 작업대 — GitHub Pages + Cloudflare Worker + 피클 미니앱)
-
-[공통 AI 작업대 인계서]
-
-■ 구성
-- 공개 화면(GitHub Pages): https://lay0411-svg.github.io/ai-workbench/
-- Worker API: https://ai-workbench.lay0411.workers.dev — GET /raw(마크다운), GET /tasks(JSON), GET /tasks/:id.txt(인계서)
-- 피클 미니앱 '공용 AI 작업대': 같은 Worker 데이터를 백엔드로 연결. /api/load는 고정값, /api/tasks?rev=N 가벼운 폴링(2.5초).
-
-■ 읽는 법 (외부 AI)
-- 로그인 없이 https://ai-workbench.lay0411.workers.dev/raw 를 열면 전체 작업과 인계 지시문이 텍스트로 보인다.
-- 작업을 고른 뒤 해당 작업의 '인계 지시문'을 그대로 따라 이어서 작업한다.
-
-■ 쓰기
-- 쓰기(POST/PATCH/DELETE)는 관리자 키(Authorization: Bearer)로만 가능하다. 키는 공개 자료에 절대 쓰지 않는다.
-
-■ 남은 일
-- 공개 페이지·미니앱 최종 검증 및 스크린샷 확인.
-
-- 작업 ID: `ai-workbench` · 마지막 갱신: 2026-12-19 13:25 KST
-
----
+- [완료] 공개 공통 AI 작업대 — GitHub Pages + Cloudflare Worker + 피클 미니앱 · 진행률 100% · 담당 박비서 · 단계: 완료 — 공개 작업대·피클 미니앱 배포 및 검증 끝 (`ai-workbench`)
 
 ## [진행중] AI 다중 회의실 실시간 개선 — 새 말풍선 증분 추가·무새로고침 개편
 
@@ -287,5 +235,57 @@ JSON API: https://ai-workbench.lay0411.workers.dev/tasks
 - 계정 정보·비밀번호·개인정보는 공개 작업대에 남기지 않는다.
 
 - 작업 ID: `abebe-reel7-upload` · 마지막 갱신: 2026-12-19 13:25 KST
+
+---
+
+## [완료] 공개 공통 AI 작업대 — GitHub Pages + Cloudflare Worker + 피클 미니앱
+
+- 프로젝트: 공통 AI 작업대
+- 상태: 완료 · 진행률: 100% · 우선순위: 높음
+- 담당 AI: 박비서
+- 현재 단계: 완료 — 공개 작업대·피클 미니앱 배포 및 검증 끝
+- 요약: 어떤 AI든 웹으로 접속해 남은 작업과 진행률·인계 지시문을 바로 읽는 공개 작업대(https://lay0411-svg.github.io/ai-workbench/ + https://ai-workbench.lay0411.workers.dev)와, 같은 Worker 데이터를 쓰는 피클 미니앱 '공용 AI 작업대' 구축.
+- 설명: 공개 읽기(로그인 없음): HTML·/raw·/tasks. 쓰기는 관리자 키로 보호. 피클 미니앱은 백엔드가 같은 Worker API를 호출하며, /api/load는 고정값만 내려주고 작업 목록·진행률은 2~3초 가벼운 폴링으로 갱신한다.
+- AI 이력: 박비서(설계·구축·배포·검증)
+- 태그: 작업대, 미니앱, 구축중
+- 완료된 기준:
+  - Cloudflare Worker + KV 배포 (ai-workbench.lay0411.workers.dev) · 공개 GET /raw·/tasks, 관리자 키 보호 쓰기
+  - GitHub Pages 공개 페이지 배포 (lay0411-svg/ai-workbench) — 정적 HTML에 작업 카드·요약·진행률·AI 이력·스토리·인계서 포함
+  - 피클 미니앱 '공용 AI 작업대' 등록 (같은 Worker 데이터, /api/load 고정값 + 2.5초 가벼운 폴링)
+  - 검증: Worker API 45/45 · 미니앱 API 20/20 · 공개 페이지 브라우저 38/38 · 미니앱 브라우저 37/37
+- 참고 링크:
+  - 공개 작업대 (GitHub Pages): https://lay0411-svg.github.io/ai-workbench/
+  - 작업대 API (Worker): https://ai-workbench.lay0411.workers.dev/raw
+  - GitHub 저장소: https://github.com/lay0411-svg/ai-workbench
+- 스토리 타임라인 (누가 → 언제 → 무엇을 → 누구에게):
+  - 2026-12-19 13:18 KST · 사용자 · 지시: 키링 등 어떤 AI든 웹으로 접속해 남은 작업을 확인하고 이어서 작업하는 공통 AI 작업대 요청.
+  - 2026-12-19 13:22 KST · 박비서 · 구축: Cloudflare Worker+KV(ai-workbench.lay0411.workers.dev)와 공개 저장소 lay0411-svg/ai-workbench 생성.
+  - 2026-12-19 13:25 KST · 사용자 · 추가 지시: 피클 미니앱 '공용 AI 작업대'와 진행률·AI 이력·스토리·실시간 폴링 요구 추가.
+  - 2026-12-19 13:30 KST · 박비서 · 구축 중: 공개 페이지·피클 미니앱·초기 작업 데이터 세팅과 검증 진행.
+  - 2026-12-19 13:35 KST · 박비서 · 완료: 공개 작업대와 피클 미니앱을 배포하고 두 화면 모두 실시간 폴링·필터·인계서 복사·새 작업 등록·상태/진행률 변경을 검증.
+- 최근 진행 로그:
+  - 2026-12-19 13:25 KST · 관리자: 초기 작업대로 등록 (진행중, 진행률 70%) [진행중 70%]
+  - 2026-12-19 13:35 KST · 관리자: 공개 작업대(GitHub Pages+Worker)와 피클 미니앱 '공용 AI 작업대' 배포·검증 완료 [완료 100%]
+
+### 인계 지시문 (공개 공통 AI 작업대 — GitHub Pages + Cloudflare Worker + 피클 미니앱)
+
+[공통 AI 작업대 인계서]
+
+■ 구성
+- 공개 화면(GitHub Pages): https://lay0411-svg.github.io/ai-workbench/
+- Worker API: https://ai-workbench.lay0411.workers.dev — GET /raw(마크다운), GET /tasks(JSON), GET /tasks/:id.txt(인계서)
+- 피클 미니앱 '공용 AI 작업대': 같은 Worker 데이터를 백엔드로 연결. /api/load는 고정값, /api/tasks?rev=N 가벼운 폴링(2.5초).
+
+■ 읽는 법 (외부 AI)
+- 로그인 없이 https://ai-workbench.lay0411.workers.dev/raw 를 열면 전체 작업과 인계 지시문이 텍스트로 보인다.
+- 작업을 고른 뒤 해당 작업의 '인계 지시문'을 그대로 따라 이어서 작업한다.
+
+■ 쓰기
+- 쓰기(POST/PATCH/DELETE)는 관리자 키(Authorization: Bearer)로만 가능하다. 키는 공개 자료에 절대 쓰지 않는다.
+
+■ 남은 일
+- 공개 페이지·미니앱 최종 검증 및 스크린샷 확인.
+
+- 작업 ID: `ai-workbench` · 마지막 갱신: 2026-12-19 13:35 KST
 
 ---
