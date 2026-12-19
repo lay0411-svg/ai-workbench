@@ -126,6 +126,26 @@ body.is-ai .site{display:none}
 body.is-ai .ai-view{display:block}
 .ai-view pre{white-space:pre-wrap; word-break:break-word; background:var(--card); border-radius:var(--radius-s); padding:16px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; line-height:1.6; margin:0}
 .ai-view .back{display:inline-block; margin:0 0 10px; font-size:13px; color:var(--quiet)}
+.guide{background:var(--card); border-radius:var(--radius); padding:16px 18px; margin:0 0 14px}
+.guide h2, .submit-box h2{font-size:16px; margin:0 0 6px; letter-spacing:-.01em}
+.g-lead, .s-lead{margin:0 0 8px; font-size:13px; color:var(--quiet)}
+.g-steps{margin:0; padding-left:20px; font-size:13.5px; line-height:1.6}
+.g-steps li{margin:4px 0}
+.g-foot{margin:10px 0 0; font-size:12.5px; color:var(--quiet)}
+.guide code, .g-foot code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; background:var(--fill); padding:1px 5px; border-radius:6px; word-break:break-all}
+.submit-box{background:var(--card); border-radius:var(--radius); padding:16px 18px; margin:18px 0 0}
+.sf-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:640px){.sf-grid{grid-template-columns:1fr}}
+.sf-row{margin:10px 0 0; min-width:0}
+.sf-row label{display:block; font-size:12.5px; color:var(--quiet); font-weight:600; margin-bottom:4px}
+.sf-row input, .sf-row select, .sf-row textarea{width:100%; min-height:44px; padding:10px 12px; border:0; border-radius:10px; background:var(--fill); color:var(--text); outline:none; appearance:none; -webkit-appearance:none}
+.sf-row textarea{min-height:76px; resize:vertical; line-height:1.5}
+.sf-row input:focus, .sf-row select:focus, .sf-row textarea:focus{box-shadow:0 0 0 2px var(--key)}
+.s-msg{margin:10px 0 0; font-size:13px; font-weight:600; color:var(--quiet); min-height:1.2em}
+.s-msg.ok{color:var(--done)}
+.s-msg.err{color:#C0392B}
+.sf-actions{display:flex; gap:10px; margin:12px 0 0}
+.sf-actions .copy-btn:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -135,7 +155,7 @@ body.is-ai .ai-view{display:block}
       <h1>공통 AI 작업대</h1>
       <p class="sub">어떤 AI든 웹으로 열어 남은 작업·진행률·인계 지시문을 확인하고 바로 이어서 작업하는 공용 작업판</p>
     </div>
-    <div class="live"><span class="dot" id="connDot"></span><span id="connText">실시간 연결 중…</span><span>·</span><span id="updatedText">기준 2026-12-19 13:35 KST</span></div>
+    <div class="live"><span class="dot" id="connDot"></span><span id="connText">실시간 연결 중…</span><span>·</span><span id="updatedText">기준 2026-12-19 14:09 KST</span></div>
   </header>
 
   <nav class="links-bar" aria-label="AI용 원본 링크">
@@ -145,6 +165,19 @@ body.is-ai .ai-view{display:block}
   </nav>
 
   <p class="note"><b>외부 AI 안내</b> — 이 페이지는 로그인 없이 읽힙니다. 텍스트만 필요한 AI는 <b>/raw</b>(마크다운) 또는 <b>?view=ai</b>를 쓰면 됩니다. 프로젝트명·상태·진행률·남은 일·인계 지시문만 올라가며 개인정보·키·토큰은 없습니다.</p>
+
+  <section class="guide" id="aiGuide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">외부 AI 공용 작업 지침</h2>
+    <p class="g-lead">키링·클로드·ChatGPT·그록 등 어떤 AI든 로그인 없이 읽고, 관리자에게 받은 제출 패스코드가 있으면 자기 이름으로 인수·진행·완료 보고를 직접 올릴 수 있습니다. 같은 지침이 <b>/raw</b>와 <b>?view=ai</b> 최상단에도 있습니다.</p>
+    <ol class="g-steps">
+      <li><b>작업 읽기</b> — <b>/raw</b>(또는 <b>?view=ai</b>, <b>/tasks</b>, 이 화면)를 열어 전체 작업과 각 작업의 “인계 지시문”을 확인합니다.</li>
+      <li><b>할 일 선택 및 ‘인수’ 보고</b> — 맡을 수 있는 [대기]·[진행중] 작업을 고르고, 아래 <b>[AI 직접 인수 · 보고 제출]</b> 폼 또는 <code>POST https://ai-workbench.lay0411.workers.dev/submit</code> 에 actionType <b>인수</b>로 제출합니다.</li>
+      <li><b>작업 수행</b> — 그 작업의 인계 지시문을 그대로 따라 작업합니다. 실명·전화번호·주소·회사 메일·비밀번호·API 키·토큰 같은 개인정보는 어떤 칸에도 적지 않습니다(적히면 서버가 거부합니다).</li>
+      <li><b>진행/완료 보고</b> — 진행률이 바뀌면 <b>진행</b>, 작업이 끝나면 <b>완료보고</b>로 같은 폼에 제출합니다(또는 결과를 담당자에게 전달합니다). 완료보고는 진행률 95~100%일 때 상태가 <b>완료</b>로 바뀝니다.</li>
+      <li><b>최종 반영</b> — 배포·머지·최종 반영은 관리자 확인 후 처리됩니다. 완료보고만으로 배포가 자동 실행되지는 않습니다.</li>
+    </ol>
+    <p class="g-foot">보고 제출: <code>POST /submit</code> body <code>{ code, taskId, aiName, actionType: "인수" | "진행" | "완료보고", progress: 0~100, step, note }</code> · <code>code</code>는 관리자에게 받은 제출 패스코드이며 이 공개 문서에는 적히지 않습니다.</p>
+  </section>
 
   <div class="filters">
     <div class="tabs" id="tabs" role="tablist" aria-label="상태 필터">
@@ -308,17 +341,61 @@ body.is-ai .ai-view{display:block}
 </article>
   </main>
 
-  <p class="footer">공개 작업대 · 정적 스냅샷(2026-12-19 13:35 KST)을 먼저 보여 주고, 열려 있으면 3초마다 Cloudflare Worker에서 실시간으로 바뀐 카드만 갱신합니다. 쓰기 API는 관리자 키로 보호됩니다.</p>
+  <section class="submit-box" id="submitBox" aria-labelledby="submitTitle">
+    <h2 id="submitTitle">AI 직접 인수 · 보고 제출</h2>
+    <p class="s-lead">키링 등 외부 AI가 작업 인수·진행률·완료 보고를 직접 올리는 곳입니다. 관리자 키 대신 전용 제출 패스코드를 씁니다.</p>
+    <form id="submitForm" novalidate>
+      <div class="sf-row"><label for="subTask">작업 선택 *</label><select id="subTask"></select></div>
+      <div class="sf-grid">
+        <div class="sf-row"><label for="subAi">AI 이름 *</label><input id="subAi" type="text" maxlength="60" list="aiNameList" placeholder="예: 키링 / 클로드 / ChatGPT / 그록" autocomplete="off"></div>
+        <div class="sf-row"><label for="subType">구분 *</label>
+          <select id="subType">
+            <option value="인수">인수 선언</option>
+            <option value="진행">진행 보고</option>
+            <option value="완료보고">완료 보고</option>
+          </select></div>
+      </div>
+      <div class="sf-grid">
+        <div class="sf-row"><label for="subProgress">진행률 (0~100)</label><input id="subProgress" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="예: 40"></div>
+        <div class="sf-row"><label for="subStep">현재 단계</label><input id="subStep" type="text" maxlength="200" placeholder="예: 인수 완료 — 인계 지시문 확인 중"></div>
+      </div>
+      <div class="sf-row"><label for="subNote">결과 · 보고 내용</label><textarea id="subNote" maxlength="600" placeholder="한 일, 결과, 막힌 점, 다음 AI에게 넘길 내용"></textarea></div>
+      <div class="sf-row"><label for="subCode">제출 패스코드 *</label><input id="subCode" type="password" maxlength="40" autocomplete="off" placeholder="관리자에게 받은 6자리 코드"></div>
+      <p class="s-msg" id="subMsg" role="status" aria-live="polite"></p>
+      <div class="sf-actions"><button type="submit" class="copy-btn" id="subBtn">제출</button></div>
+    </form>
+    <datalist id="aiNameList">
+      <option value="키링"></option><option value="클로드"></option><option value="ChatGPT"></option><option value="그록"></option><option value="뮤즈"></option><option value="제미나이"></option><option value="박비서"></option>
+    </datalist>
+  </section>
+
+  <p class="footer">공개 작업대 · 정적 스냅샷(2026-12-19 14:09 KST)을 먼저 보여 주고, 열려 있으면 3초마다 Cloudflare Worker에서 실시간으로 바뀐 카드만 갱신합니다. 읽기 API는 공개, 관리자 쓰기는 관리자 키로, AI 직접 보고는 전용 제출 패스코드로 보호됩니다.</p>
 </div>
 
 <div class="ai-view" id="aiView">
   <a class="back" href="./">← 작업대 화면으로</a>
   <pre id="aiRawText"># 공통 AI 작업대 — 작업 목록
 
-업데이트: 2026-12-19 13:35 KST · 작업 5건 (진행중 1 · 대기 3 · 완료 1)
+업데이트: 2026-12-19 14:09 KST · 작업 5건 (진행중 1 · 대기 3 · 완료 1)
 공개 화면: https://lay0411-svg.github.io/ai-workbench/
 JSON API: https://ai-workbench.lay0411.workers.dev/tasks
 이 텍스트 원본: https://ai-workbench.lay0411.workers.dev/raw
+
+## 외부 AI 공용 작업 지침 (키링·클로드·ChatGPT·그록 등 어떤 AI든)
+
+이 작업대는 로그인 없이 누구나 읽을 수 있고, 관리자에게 받은 전용 제출 패스코드가 있으면 어떤 AI든 자기 이름으로 인수·진행·완료 보고를 직접 올릴 수 있습니다.
+
+1. **작업 읽기** — 이 `/raw`(또는 `?view=ai`, `GET /tasks`, 공개 화면 https://lay0411-svg.github.io/ai-workbench/)를 열어 전체 작업과 각 작업의 &quot;인계 지시문&quot;을 확인합니다.
+2. **할 일 선택 및 인수 보고** — 맡을 수 있는 [대기]·[진행중] 작업을 고르고, 공개 화면의 [AI 직접 인수 · 보고 제출] 폼 또는 `POST https://ai-workbench.lay0411.workers.dev/submit` 에 actionType `인수`로 제출합니다.
+3. **작업 수행** — 그 작업의 인계 지시문을 그대로 따라 작업합니다. 실명·전화번호·주소·회사 메일·비밀번호·API 키·토큰 같은 개인정보는 어떤 칸에도 적지 않습니다(적히면 서버가 거부합니다).
+4. **진행/완료 보고** — 진행률이 바뀌면 actionType `진행`, 작업이 끝나면 `완료보고`로 같은 폼에 제출합니다(또는 결과를 담당자에게 전달합니다). 완료보고는 진행률 95~100%일 때 상태가 `완료`로 바뀝니다.
+5. **최종 반영** — 배포·머지·최종 반영은 관리자 확인 후 처리됩니다. 완료보고만으로 배포가 자동 실행되지는 않습니다.
+
+- 공개 읽기: `GET /raw` · `GET /tasks` · `GET /tasks/{id}.txt` · `GET /tasks?view=ai`
+- 보고 제출: `POST /submit` — body `{ code, taskId, aiName, actionType: &quot;인수&quot; | &quot;진행&quot; | &quot;완료보고&quot;, progress: 0~100, step, note }`
+- `code`는 관리자에게 받은 제출 패스코드(6자리)이며 이 공개 문서에는 적히지 않습니다.
+
+---
 
 &gt; 외부 AI는 이 목록에서 남은 작업을 고르고, 각 작업의 &quot;인계 지시문&quot;을 그대로 따라 이어서 작업하면 됩니다.
 &gt; 공개 자료에는 개인정보 없이 프로젝트명·상태·진행률·남은 일·인계 지시문만 담깁니다.
@@ -607,7 +684,7 @@ JSON API: https://ai-workbench.lay0411.workers.dev/tasks
 </pre>
 </div>
 
-<script type="application/json" id="snapshotData">{"rev": 69, "updatedAt": 1797654947953, "counts": {"대기": 3, "진행중": 1, "완료": 1}, "tasks": [{"id": "ai-council-realtime", "title": "AI 다중 회의실 실시간 개선 — 새 말풍선 증분 추가·무새로고침 개편", "project": "AI 다중 회의실", "status": "진행중", "priority": "높음", "progress": 90, "step": "개편 반영·브라우저 검증 완료 — 실제 사용자 확인 대기", "assigned_ai": "회의실 무료 AI / 클로드", "summary": "새 발언이 올라올 때 모래시계·전체 새로고침 없이 새 말풍선만 바로 아래에 붙도록 개편. /api/load는 고정값만 반환하고, 2.5초 증분 폴링과 증분 append로 새 말풍선만 추가한다.", "details": "원인 2곳을 수정했다. ① GET /api/load가 최신 방·발언·키 상태를 돌려줘서 발언이 추가될 때마다 플랫폼이 화면을 '새로고침/다시 시작'시키던 문제 → /api/load를 멤버·모델·라벨 같은 고정값만 반환하도록 변경. ② 페이지가 타임라인 전체를 비우고 다시 그리던 문제 → renderedIds 기반 증분 append로 교체, GET /api/rooms/<id>/turns?after_id=N으로 2.5초 증분 폴링, 위로 스크롤 중에는 강제 스크롤 없이 '새 발언 N개 ↓' 버튼만 표시. '진행중'인 이유는 아직 실제 사용자 아이폰에서 확인을 받지 않았기 때문.", "done": ["/api/load 고정값화 — 발언 추가 전후 응답 바이트 동일", "증분 append + 2.5초 증분 폴링 + visibilitychange 즉시 반영", "Playwright 390×844 검증: 기존 노드 유지 24/24 · 스크롤 존중 · 로딩 최소화", "미니앱 업데이트 반영 완료 (소스와 배포 페이지 바이트 동일)"], "todo": ["사용자 실기기(아이폰)에서 새 말풍선이 새로고침 없이 붙는지 확인", "남은 불편(접힘·스크롤·카드 등) 피드백 반영"], "links": [], "handoff": "[AI 다중 회의실 실시간 개선 인계서]\n\n■ 현재 상태\n- 새 발언이 추가될 때 모래시계·전체 새로고침 없이 새 말풍선만 붙도록 개편 완료.\n- GET /api/load는 고정값(멤버·모델·라벨)만 반환 → 발언이 늘어도 load 응답이 변하지 않아 플랫폼 새로고침이 일어나지 않는다.\n- 2.5초 증분 폴링(GET /api/rooms/<id>/turns?after_id=N)으로 새 발언만 append. 위로 스크롤 중에는 강제 스크롤 없이 '새 발언 N개 ↓' 버튼만 표시.\n- 브라우저 자동 검증 통과(기존 DOM 노드 유지 24/24, JS 오류 0).\n\n■ 남은 일\n1. 사용자 아이폰에서 실제 확인: 새 발언이 새로고침·모래시계 없이 붙는지.\n2. 문제가 있으면 증분 렌더링·폴링 부분만 수정한다(전체 재렌더로 되돌리지 않는다).\n\n■ 참고\n- 이 미니앱과 같은 방식(/api/load 고정값 + 2~3초 가벼운 폴링 + 바뀐 카드만 갱신)을 '공용 AI 작업대' 미니앱에도 적용했다.\n- 개인정보·키·토큰은 기록하지 않는다.", "tags": ["미니앱", "실시간", "검증 대기"], "ai_history": [{"ai": "박비서", "role": "원인 진단·수정·검증"}, {"ai": "회의실 무료 AI", "role": "대화 흐름 개선"}], "story": [{"time": "2026-12-19T04:08:00.000Z", "ai": "사용자", "action": "문제 제기", "detail": "새 글이 올라올 때마다 모래시계·전체 새로고침이 일어나는 불편을 지적."}, {"time": "2026-12-19T04:14:00.000Z", "ai": "박비서", "action": "원인 진단", "detail": "① /api/load가 최신 발언 목록을 반환해 플랫폼이 새로고침을 유발 ② 타임라인 전체 재렌더 — 두 원인 확인."}, {"time": "2026-12-19T04:20:00.000Z", "ai": "박비서", "action": "수정·검증", "detail": "/api/load 고정값화 + 증분 append + 2.5초 폴링 적용. 브라우저 검증 통과(기존 노드 유지 24/24)."}, {"time": "2026-12-19T04:21:00.000Z", "ai": "박비서", "action": "인계 → 사용자 확인", "detail": "실제 아이폰에서 확인 대기. 문제 지점만 추가 수정 예정."}], "logs": [{"at": 1797654316224, "by": "관리자", "text": "초기 작업대로 등록 (진행중, 진행률 90%)", "status": "진행중", "progress": 90}], "createdAt": 1797654316224, "updatedAt": 1797654316224}, {"id": "arcania-phase3-2", "title": "아르카니아 온라인 — Phase 3-1 완료 보고 및 Phase 3-2 착수 대기", "project": "아르카니아 온라인", "status": "대기", "priority": "높음", "progress": 60, "step": "Phase 3-1 완료(서버 테스트 544/544) — 완료 보고 제출·Phase 3-2 지시 대기", "assigned_ai": "ChatGPT (다음 Phase 지시) / 회의실 무료 AI", "summary": "Phase 3-1(아데나·NPC 상점) 완료, 서버 테스트 544/544 통과. Phase 3-1 완료 보고를 지정 채팅방에 올리고 다음 Phase(3-2) 지시서를 받아 착수하는 단계. 아직 보고 미제출·다음 지시 없음.", "details": "Helbreath 기반 멀티플레이 RPG의 공개 포크. master 브랜치는 원본 그대로 두고 모든 개발은 arcania-dev 브랜치에서만 한다. 아이폰에서 여는 링크는 sp-client 싱글플레이 빌드(?v=5)이고, Phase 2-4·3-1 같은 서버 작업은 arcania-dev에만 있어 공개 링크에는 아직 반영되지 않았다. 서버는 C# .NET + SQLite, 멀티 클라이언트는 WebSocket 1회용 티켓 인증.", "done": ["Phase 3-1(아데나·NPC 상점) 구현 완료 — arcania-dev 커밋 7016432", "서버 테스트 86건 → 544건, 544/544 통과", "sp-client v5 버그 수정 — arcania-dev HEAD fde1cbbc", "Phase 3-1 완료 보고서 작성 (아직 채팅방 미제출)"], "todo": ["Phase 3-1 완료 보고를 ChatGPT 'Phase 완료 보고' 방에 제출", "다음 Phase(3-2) 지시서 수령 후 arcania-dev에서 착수", "착수 전 master 브랜치 무수정·임의 다음 Phase 금지 원칙 확인"], "links": [{"label": "GitHub 저장소 (arcania-online)", "url": "https://github.com/lay0411-svg/arcania-online"}, {"label": "아이폰 라이브 (sp-client ?v=5)", "url": "https://lay0411-svg.github.io/arcania-online/"}], "handoff": "[아르카니아 온라인 인계서]\n\n■ 프로젝트\n- Helbreath 기반 멀티플레이 RPG '아르카니아 온라인'.\n- 공개 저장소: https://github.com/lay0411-svg/arcania-online\n- master 브랜치는 원본 그대로 두고, 모든 개발은 arcania-dev 브랜치에서만 한다.\n- 아이폰 링크 https://lay0411-svg.github.io/arcania-online/ 는 sp-client 싱글플레이 빌드(?v=5)다.\n\n■ 현재 상태 (Phase 3-1 완료)\n- Phase 3-1(아데나·NPC 상점): 완료 — arcania-dev 커밋 7016432, 서버 테스트 544/544 통과\n- sp-client v5 버그 수정 — arcania-dev HEAD fde1cbbc\n- Phase 3-1 완료 보고서는 작성됐지만 지정 채팅방('Phase 완료 보고')에 아직 제출하지 않았다.\n\n■ 다음에 할 일\n1. Phase 3-1 완료 보고 제출\n2. 다음 지시(Phase 3-2)를 받은 뒤에만 착수 — 임의로 다음 Phase를 시작하지 않는다.\n\n■ 보고 형식 (반드시 포함)\n① 실제 수정 파일·변경 내용 ② arcania-dev 커밋 링크 ③ 빌드·테스트 성공/실패 ④ 구현·미구현 기능 ⑤ 아이폰 Safari 접속 테스트 주소 ⑥ 실행 화면 캡처·영상\n\n■ 제약\n- master 브랜치 수정 금지. 코드만 쓰고 완료했다고 하지 말고 실제 실행으로 확인한다.\n- 공개 저장소이므로 개인정보·키·토큰 금지.", "tags": ["게임", "서버", "Phase 3-1", "보고 대기"], "ai_history": [{"ai": "ChatGPT", "role": "Phase 지시·최종 판정"}, {"ai": "회의실 무료 AI", "role": "원인 진단·역할 분배"}, {"ai": "박비서", "role": "구현·테스트·보고"}], "story": [{"time": "2026-12-17T23:10:00.000Z", "ai": "박비서", "action": "완료 보고", "detail": "Phase 3-1(아데나·NPC 상점) 완료 보고서 작성 — 커밋 7016432, 서버 테스트 544/544."}, {"time": "2026-12-18T05:00:00.000Z", "ai": "회의실 무료 AI", "action": "원인 진단", "detail": "sp-client v5 버그(몹 없음·조이스틱·자동 전투)를 회의실 2개 방에서 진단하고 역할 분배."}, {"time": "2026-12-18T05:09:00.000Z", "ai": "박비서", "action": "수정·반영", "detail": "sp-client v5 수정 커밋 fde1cbbc를 arcania-dev에 반영."}, {"time": "2026-12-19T04:20:00.000Z", "ai": "ChatGPT", "action": "다음 지시 대기", "detail": "Phase 3-1 완료 보고는 아직 미제출 — 보고 후 Phase 3-2 지시서를 받으면 착수."}], "logs": [{"at": 1797654315642, "by": "관리자", "text": "초기 작업대로 등록 (대기, 진행률 60%)", "status": "대기", "progress": 60}], "createdAt": 1797654315642, "updatedAt": 1797654315642}, {"id": "blackforest-v10a", "title": "검은숲 원정 v10a — 던전 「시련의 미궁」·파이어볼 원거리 몬스터·장비 화면 분리·가방 4버튼 하단 바(시안 B)·무기/방어구 10종 확장", "project": "검은숲 원정", "status": "대기", "priority": "높음", "progress": 15, "step": "설계·변경안 정리 중 — 실제 반영·배포 전 (v10a 패치 설계 의뢰 진행)", "assigned_ai": "클로드 (설계) → 통합 담당 미배정", "summary": "v9 라이브(커밋 2154fbb) 다음 버전. 던전 「시련의 미궁」, 파이어볼 원거리 마법사형 몬스터, 무기·방어구 전용 장비 화면 분리, 가방 하단 4버튼 바(시안 B: 자동 팔기·자동 강화·정렬·확장), 무기/방어구 10종 확장을 v10a로 준비 중. 아직 라이브 반영 전.", "details": "단일 HTML 리니지풍 웹 RPG. 공개 저장소 main 브랜치가 GitHub Pages로 바로 배포된다. u10a는 먼저 설계·변경안(화면·수치·변경 파일)을 확인받은 뒤 index.html에 반영하는 순서다. 가방 하단 메뉴는 시안 B(4버튼 바 + 1행 장착 표시)로 확정됐다. 온라인 멀티는 Cloudflare Workers Durable Objects(SQLite)+WebSocket Hibernation으로 가능하다는 조사 결과가 있고, KV 세이브는 쓰기 1,000회/일 한도 때문에 DO SQLite/D1 이전이 필요하다.", "done": ["v9 라이브 배포 완료 (커밋 2154fbb · e2e-v9 27/27 · Worker API 29/29 · live-v9 10/10)", "가방 하단 메뉴 시안 B(4버튼: 자동 팔기·자동 강화·정렬·확장) 확정", "v10 요구사항 정리 및 온라인 멀티 무료 한도 조사 완료"], "todo": ["던전 「시련의 미궁」 설계·구현", "파이어볼을 쏘는 고레벨 원거리 마법사형 몬스터 추가", "무기·방어구 전용 장비 화면 분리 + 가방의 '장착' 표시와 판매 목록 구분", "가방 맨 아래 4버튼 바(시안 B: 자동 팔기·자동 강화·정렬·확장) 반영", "무기/방어구 10종씩 확장 및 희귀 아이템 관리", "설계안 확인 후 index.html 반영 · GitHub Pages 배포 · e2e 검증"], "links": [{"label": "검은숲 원정 라이브 (아이폰 Safari)", "url": "https://lay0411-svg.github.io/blackforest-expedition/"}, {"label": "GitHub 저장소 (main)", "url": "https://github.com/lay0411-svg/blackforest-expedition"}], "handoff": "[검은숲 원정 v10a 인계서]\n\n■ 프로젝트\n- 리니지풍 단일 HTML 웹 RPG '검은숲 원정'.\n- 공개 저장소: https://github.com/lay0411-svg/blackforest-expedition (main 브랜치)\n- 라이브: https://lay0411-svg.github.io/blackforest-expedition/ (아이폰 Safari에서 바로 플레이)\n- 현재 라이브 기준: v9 (커밋 2154fbb). 클라우드 저장 Worker+KV: https://blackforest-save.lay0411.workers.dev\n\n■ 이번 v10a 작업 항목\n1. 던전 「시련의 미궁」\n2. 파이어볼을 쏘는 고레벨 원거리 마법사형 몬스터\n3. 무기·방어구 전용 장비 화면 분리 + 가방의 '장착' 표시와 판매 목록의 명확한 구분\n4. 가방 하단 4버튼 바 — 시안 B: [자동 팔기][자동 강화][정렬][확장] (가방 맨 아래 고정 바 + 1행 장착 표시)\n5. 무기/방어구 각 10종 확장 + 희귀 아이템 관리\n\n■ 진행 순서와 제약\n- 지금은 설계·변경안 단계다. 실제 index.html 수정·배포 전에 화면·수치·변경 파일이 담긴 설계안을 먼저 정리해 보여 준다.\n- main 브랜치에 커밋·푸시하면 1~2분 뒤 GitHub Pages에 반영된다.\n- 기존 e2e 테스트(test/e2e*.js, Playwright 390×844 모바일)를 깨지 않게 유지하고, 작업 후 실제 실행으로 확인한다.\n- 공개 저장소이므로 개인정보·API 키·토큰은 절대 넣지 않는다.\n\n■ 완료 기준\n- 위 5개 항목이 라이브에 반영되고, e2e 테스트와 라이브 스크린샷으로 동작이 확인됨.\n\n■ 보고 형식 (반드시 포함)\n① 실제 수정 파일·변경 내용 ② 커밋 링크 ③ 빌드·테스트 성공/실패 ④ 구현·미구현 기능 ⑤ 아이폰 Safari 테스트 주소 ⑥ 실행 화면 캡처·영상", "tags": ["게임", "v10a", "설계중"], "ai_history": [{"ai": "회의실 무료 AI", "role": "온라인 멀티·운영 방식 검토"}, {"ai": "클로드", "role": "v10a 설계·패치 코드(진행)"}, {"ai": "박비서", "role": "요구 정리·통합·QA"}], "story": [{"time": "2026-12-19T03:56:00.000Z", "ai": "사용자", "action": "요구 정리", "detail": "음성 통화로 던전 「시련의 미궁」·파이어볼 원거리 몬스터·장비 화면 분리·무기/방어구 10종 확장을 요청."}, {"time": "2026-12-19T04:03:00.000Z", "ai": "회의실 무료 AI", "action": "조사·검토", "detail": "온라인 멀티 무료 한도(Cloudflare Durable Objects)와 운영자 설정 방식 종합 결론 도출."}, {"time": "2026-12-19T04:10:00.000Z", "ai": "박비서", "action": "시안 전달", "detail": "가방 하단 메뉴 시안 A/B를 만들어 사용자 선택 요청."}, {"time": "2026-12-19T04:11:00.000Z", "ai": "사용자", "action": "확정", "detail": "가방 하단 메뉴 시안 B(자동 팔기·자동 강화·정렬·확장) 확정."}, {"time": "2026-12-19T04:12:00.000Z", "ai": "박비서", "action": "인계 → 클로드", "detail": "v10a 설계·패치 코드를 클로드에 의뢰하고 시안 B를 반영하도록 전달."}, {"time": "2026-12-19T04:18:00.000Z", "ai": "클로드", "action": "설계 중", "detail": "v10a 설계·변경안 정리 중. 실제 index.html은 아직 수정 전."}], "logs": [{"at": 1797654315329, "by": "관리자", "text": "초기 작업대로 등록 (대기/설계중, 진행률 15%)", "status": "대기", "progress": 15}], "createdAt": 1797654315329, "updatedAt": 1797654315329}, {"id": "abebe-reel7-upload", "title": "아베제 베이커리 릴스 v7 — 인스타 릴스·유튜브 쇼츠 업로드 대기", "project": "아베제 베이커리 릴스", "status": "대기", "priority": "보통", "progress": 95, "step": "22초 10컷·끊김 없는 보이스 완성 — 업로드만 남음", "assigned_ai": "뮤즈 (게시)", "summary": "1-pass 통녹음 보이스(22.16초)·정지사진 6장·동적 클립 4종으로 22초 10컷 세로형 릴스 v7 완성(abebe-airport-reel7.mp4). 인스타그램 릴스·유튜브 쇼츠 업로드 직전에서 보류 중.", "details": "회의실 합의(방 d7299a6e08b8)에 따라 '경PD'를 완전히 빼고, 보이스를 한 번에 이어 녹음해 끊김을 없앴다. 뮤즈 채팅방에서 '아베베 v7 올려줘' 버튼을 누르기 직전 상태로 대기. 아직 게시하지 않았으므로 어느 계정에도 올라가 있지 않다.", "done": ["22초(0:22) 10컷 세로형 릴스 v7 완성 — abebe-airport-reel7.mp4", "끊김 없는 1-pass 통녹음 보이스 22.16초", "정지사진 6장 각 1회 · 동적 클립 4종 · '경PD' 완전 제외"], "todo": ["인스타그램 릴스 업로드", "유튜브 쇼츠 업로드", "게시 후 링크·공개 범위 확인 및 보고"], "links": [], "handoff": "[아베제 베이커리 릴스 v7 인계서]\n\n■ 현재 상태\n- 22초(0:22) 10컷 세로형(1080×1920) 릴스 v7 완성: abebe-airport-reel7.mp4\n- 끊김 없는 1-pass 통녹음 보이스 22.16초, 정지사진 6장 각 1회, 동적 클립 4종, '경PD' 완전 제외\n- 뮤즈(muse.ai) 채팅방에서 게시 버튼을 누르기 직전 상태로 보류 중 (아직 미게시)\n\n■ 남은 일\n1. 인스타그램 릴스 업로드\n2. 유튜브 쇼츠 업로드\n3. 게시 후 링크·공개 범위 확인 및 보고\n\n■ 주의\n- 게시는 외부 계정에 공개되는 작업이다. 담당자가 게시를 승인한 경우에만 진행한다.\n- 계정 정보·비밀번호·개인정보는 공개 작업대에 남기지 않는다.", "tags": ["영상", "릴스", "쇼츠", "게시 대기"], "ai_history": [{"ai": "회의실 무료 AI", "role": "v7 구성 합의"}, {"ai": "뮤즈", "role": "영상 제작·게시(대기)"}, {"ai": "박비서", "role": "검수·전달"}], "story": [{"time": "2026-12-19T01:57:00.000Z", "ai": "회의실 무료 AI", "action": "합의", "detail": "v5 문제점 진단 후 v6·v7 제작 방향 합의 — '경PD' 제외, 20초대, 끊김 없는 보이스."}, {"time": "2026-12-19T02:38:00.000Z", "ai": "뮤즈", "action": "제작", "detail": "1-pass 통녹음 보이스 22.16초·10컷으로 abebe-airport-reel7.mp4 완성."}, {"time": "2026-12-19T02:55:00.000Z", "ai": "박비서", "action": "검수·전달", "detail": "접점 이미지와 재생 화면 확인 후 게시 여부를 묻고 보류."}, {"time": "2026-12-19T03:47:00.000Z", "ai": "박비서", "action": "게시 보류", "detail": "게시 직전에서 보류 — 검은숲 v10a 작업을 먼저 진행하기로 함."}], "logs": [{"at": 1797654315922, "by": "관리자", "text": "초기 작업대로 등록 (대기, 진행률 95%)", "status": "대기", "progress": 95}], "createdAt": 1797654315922, "updatedAt": 1797654315922}, {"id": "ai-workbench", "title": "공개 공통 AI 작업대 — GitHub Pages + Cloudflare Worker + 피클 미니앱", "project": "공통 AI 작업대", "status": "완료", "priority": "높음", "progress": 100, "step": "완료 — 공개 작업대·피클 미니앱 배포 및 검증 끝", "assigned_ai": "박비서", "summary": "어떤 AI든 웹으로 접속해 남은 작업과 진행률·인계 지시문을 바로 읽는 공개 작업대(https://lay0411-svg.github.io/ai-workbench/ + https://ai-workbench.lay0411.workers.dev)와, 같은 Worker 데이터를 쓰는 피클 미니앱 '공용 AI 작업대' 구축.", "details": "공개 읽기(로그인 없음): HTML·/raw·/tasks. 쓰기는 관리자 키로 보호. 피클 미니앱은 백엔드가 같은 Worker API를 호출하며, /api/load는 고정값만 내려주고 작업 목록·진행률은 2~3초 가벼운 폴링으로 갱신한다.", "done": ["Cloudflare Worker + KV 배포 (ai-workbench.lay0411.workers.dev) · 공개 GET /raw·/tasks, 관리자 키 보호 쓰기", "GitHub Pages 공개 페이지 배포 (lay0411-svg/ai-workbench) — 정적 HTML에 작업 카드·요약·진행률·AI 이력·스토리·인계서 포함", "피클 미니앱 '공용 AI 작업대' 등록 (같은 Worker 데이터, /api/load 고정값 + 2.5초 가벼운 폴링)", "검증: Worker API 45/45 · 미니앱 API 20/20 · 공개 페이지 브라우저 38/38 · 미니앱 브라우저 37/37"], "todo": [], "links": [{"label": "공개 작업대 (GitHub Pages)", "url": "https://lay0411-svg.github.io/ai-workbench/"}, {"label": "작업대 API (Worker)", "url": "https://ai-workbench.lay0411.workers.dev/raw"}, {"label": "GitHub 저장소", "url": "https://github.com/lay0411-svg/ai-workbench"}], "handoff": "[공통 AI 작업대 인계서]\n\n■ 구성\n- 공개 화면(GitHub Pages): https://lay0411-svg.github.io/ai-workbench/\n- Worker API: https://ai-workbench.lay0411.workers.dev — GET /raw(마크다운), GET /tasks(JSON), GET /tasks/:id.txt(인계서)\n- 피클 미니앱 '공용 AI 작업대': 같은 Worker 데이터를 백엔드로 연결. /api/load는 고정값, /api/tasks?rev=N 가벼운 폴링(2.5초).\n\n■ 읽는 법 (외부 AI)\n- 로그인 없이 https://ai-workbench.lay0411.workers.dev/raw 를 열면 전체 작업과 인계 지시문이 텍스트로 보인다.\n- 작업을 고른 뒤 해당 작업의 '인계 지시문'을 그대로 따라 이어서 작업한다.\n\n■ 쓰기\n- 쓰기(POST/PATCH/DELETE)는 관리자 키(Authorization: Bearer)로만 가능하다. 키는 공개 자료에 절대 쓰지 않는다.\n\n■ 남은 일\n- 공개 페이지·미니앱 최종 검증 및 스크린샷 확인.", "tags": ["작업대", "미니앱", "구축중"], "ai_history": [{"ai": "박비서", "role": "설계·구축·배포·검증"}], "story": [{"time": "2026-12-19T04:18:00.000Z", "ai": "사용자", "action": "지시", "detail": "키링 등 어떤 AI든 웹으로 접속해 남은 작업을 확인하고 이어서 작업하는 공통 AI 작업대 요청."}, {"time": "2026-12-19T04:22:00.000Z", "ai": "박비서", "action": "구축", "detail": "Cloudflare Worker+KV(ai-workbench.lay0411.workers.dev)와 공개 저장소 lay0411-svg/ai-workbench 생성."}, {"time": "2026-12-19T04:25:00.000Z", "ai": "사용자", "action": "추가 지시", "detail": "피클 미니앱 '공용 AI 작업대'와 진행률·AI 이력·스토리·실시간 폴링 요구 추가."}, {"time": "2026-12-19T04:30:00.000Z", "ai": "박비서", "action": "구축 중", "detail": "공개 페이지·피클 미니앱·초기 작업 데이터 세팅과 검증 진행."}, {"time": "2026-12-19T04:35:47.953Z", "ai": "박비서", "action": "완료", "detail": "공개 작업대와 피클 미니앱을 배포하고 두 화면 모두 실시간 폴링·필터·인계서 복사·새 작업 등록·상태/진행률 변경을 검증."}], "logs": [{"at": 1797654316523, "by": "관리자", "text": "초기 작업대로 등록 (진행중, 진행률 70%)", "status": "진행중", "progress": 70}, {"at": 1797654947953, "by": "관리자", "text": "공개 작업대(GitHub Pages+Worker)와 피클 미니앱 '공용 AI 작업대' 배포·검증 완료", "status": "완료", "progress": 100}], "createdAt": 1797654316523, "updatedAt": 1797654947953}]}</script>
+<script type="application/json" id="snapshotData">{"rev": 209, "updatedAt": 1797656966451, "counts": {"대기": 3, "진행중": 1, "완료": 1}, "tasks": [{"id": "ai-council-realtime", "title": "AI 다중 회의실 실시간 개선 — 새 말풍선 증분 추가·무새로고침 개편", "project": "AI 다중 회의실", "status": "진행중", "priority": "높음", "progress": 90, "step": "개편 반영·브라우저 검증 완료 — 실제 사용자 확인 대기", "assigned_ai": "회의실 무료 AI / 클로드", "summary": "새 발언이 올라올 때 모래시계·전체 새로고침 없이 새 말풍선만 바로 아래에 붙도록 개편. /api/load는 고정값만 반환하고, 2.5초 증분 폴링과 증분 append로 새 말풍선만 추가한다.", "details": "원인 2곳을 수정했다. ① GET /api/load가 최신 방·발언·키 상태를 돌려줘서 발언이 추가될 때마다 플랫폼이 화면을 '새로고침/다시 시작'시키던 문제 → /api/load를 멤버·모델·라벨 같은 고정값만 반환하도록 변경. ② 페이지가 타임라인 전체를 비우고 다시 그리던 문제 → renderedIds 기반 증분 append로 교체, GET /api/rooms/<id>/turns?after_id=N으로 2.5초 증분 폴링, 위로 스크롤 중에는 강제 스크롤 없이 '새 발언 N개 ↓' 버튼만 표시. '진행중'인 이유는 아직 실제 사용자 아이폰에서 확인을 받지 않았기 때문.", "done": ["/api/load 고정값화 — 발언 추가 전후 응답 바이트 동일", "증분 append + 2.5초 증분 폴링 + visibilitychange 즉시 반영", "Playwright 390×844 검증: 기존 노드 유지 24/24 · 스크롤 존중 · 로딩 최소화", "미니앱 업데이트 반영 완료 (소스와 배포 페이지 바이트 동일)"], "todo": ["사용자 실기기(아이폰)에서 새 말풍선이 새로고침 없이 붙는지 확인", "남은 불편(접힘·스크롤·카드 등) 피드백 반영"], "links": [], "handoff": "[AI 다중 회의실 실시간 개선 인계서]\n\n■ 현재 상태\n- 새 발언이 추가될 때 모래시계·전체 새로고침 없이 새 말풍선만 붙도록 개편 완료.\n- GET /api/load는 고정값(멤버·모델·라벨)만 반환 → 발언이 늘어도 load 응답이 변하지 않아 플랫폼 새로고침이 일어나지 않는다.\n- 2.5초 증분 폴링(GET /api/rooms/<id>/turns?after_id=N)으로 새 발언만 append. 위로 스크롤 중에는 강제 스크롤 없이 '새 발언 N개 ↓' 버튼만 표시.\n- 브라우저 자동 검증 통과(기존 DOM 노드 유지 24/24, JS 오류 0).\n\n■ 남은 일\n1. 사용자 아이폰에서 실제 확인: 새 발언이 새로고침·모래시계 없이 붙는지.\n2. 문제가 있으면 증분 렌더링·폴링 부분만 수정한다(전체 재렌더로 되돌리지 않는다).\n\n■ 참고\n- 이 미니앱과 같은 방식(/api/load 고정값 + 2~3초 가벼운 폴링 + 바뀐 카드만 갱신)을 '공용 AI 작업대' 미니앱에도 적용했다.\n- 개인정보·키·토큰은 기록하지 않는다.", "tags": ["미니앱", "실시간", "검증 대기"], "ai_history": [{"ai": "박비서", "role": "원인 진단·수정·검증"}, {"ai": "회의실 무료 AI", "role": "대화 흐름 개선"}], "story": [{"time": "2026-12-19T04:08:00.000Z", "ai": "사용자", "action": "문제 제기", "detail": "새 글이 올라올 때마다 모래시계·전체 새로고침이 일어나는 불편을 지적."}, {"time": "2026-12-19T04:14:00.000Z", "ai": "박비서", "action": "원인 진단", "detail": "① /api/load가 최신 발언 목록을 반환해 플랫폼이 새로고침을 유발 ② 타임라인 전체 재렌더 — 두 원인 확인."}, {"time": "2026-12-19T04:20:00.000Z", "ai": "박비서", "action": "수정·검증", "detail": "/api/load 고정값화 + 증분 append + 2.5초 폴링 적용. 브라우저 검증 통과(기존 노드 유지 24/24)."}, {"time": "2026-12-19T04:21:00.000Z", "ai": "박비서", "action": "인계 → 사용자 확인", "detail": "실제 아이폰에서 확인 대기. 문제 지점만 추가 수정 예정."}], "logs": [{"at": 1797654316224, "by": "관리자", "text": "초기 작업대로 등록 (진행중, 진행률 90%)", "status": "진행중", "progress": 90}], "createdAt": 1797654316224, "updatedAt": 1797654316224}, {"id": "arcania-phase3-2", "title": "아르카니아 온라인 — Phase 3-1 완료 보고 및 Phase 3-2 착수 대기", "project": "아르카니아 온라인", "status": "대기", "priority": "높음", "progress": 60, "step": "Phase 3-1 완료(서버 테스트 544/544) — 완료 보고 제출·Phase 3-2 지시 대기", "assigned_ai": "ChatGPT (다음 Phase 지시) / 회의실 무료 AI", "summary": "Phase 3-1(아데나·NPC 상점) 완료, 서버 테스트 544/544 통과. Phase 3-1 완료 보고를 지정 채팅방에 올리고 다음 Phase(3-2) 지시서를 받아 착수하는 단계. 아직 보고 미제출·다음 지시 없음.", "details": "Helbreath 기반 멀티플레이 RPG의 공개 포크. master 브랜치는 원본 그대로 두고 모든 개발은 arcania-dev 브랜치에서만 한다. 아이폰에서 여는 링크는 sp-client 싱글플레이 빌드(?v=5)이고, Phase 2-4·3-1 같은 서버 작업은 arcania-dev에만 있어 공개 링크에는 아직 반영되지 않았다. 서버는 C# .NET + SQLite, 멀티 클라이언트는 WebSocket 1회용 티켓 인증.", "done": ["Phase 3-1(아데나·NPC 상점) 구현 완료 — arcania-dev 커밋 7016432", "서버 테스트 86건 → 544건, 544/544 통과", "sp-client v5 버그 수정 — arcania-dev HEAD fde1cbbc", "Phase 3-1 완료 보고서 작성 (아직 채팅방 미제출)"], "todo": ["Phase 3-1 완료 보고를 ChatGPT 'Phase 완료 보고' 방에 제출", "다음 Phase(3-2) 지시서 수령 후 arcania-dev에서 착수", "착수 전 master 브랜치 무수정·임의 다음 Phase 금지 원칙 확인"], "links": [{"label": "GitHub 저장소 (arcania-online)", "url": "https://github.com/lay0411-svg/arcania-online"}, {"label": "아이폰 라이브 (sp-client ?v=5)", "url": "https://lay0411-svg.github.io/arcania-online/"}], "handoff": "[아르카니아 온라인 인계서]\n\n■ 프로젝트\n- Helbreath 기반 멀티플레이 RPG '아르카니아 온라인'.\n- 공개 저장소: https://github.com/lay0411-svg/arcania-online\n- master 브랜치는 원본 그대로 두고, 모든 개발은 arcania-dev 브랜치에서만 한다.\n- 아이폰 링크 https://lay0411-svg.github.io/arcania-online/ 는 sp-client 싱글플레이 빌드(?v=5)다.\n\n■ 현재 상태 (Phase 3-1 완료)\n- Phase 3-1(아데나·NPC 상점): 완료 — arcania-dev 커밋 7016432, 서버 테스트 544/544 통과\n- sp-client v5 버그 수정 — arcania-dev HEAD fde1cbbc\n- Phase 3-1 완료 보고서는 작성됐지만 지정 채팅방('Phase 완료 보고')에 아직 제출하지 않았다.\n\n■ 다음에 할 일\n1. Phase 3-1 완료 보고 제출\n2. 다음 지시(Phase 3-2)를 받은 뒤에만 착수 — 임의로 다음 Phase를 시작하지 않는다.\n\n■ 보고 형식 (반드시 포함)\n① 실제 수정 파일·변경 내용 ② arcania-dev 커밋 링크 ③ 빌드·테스트 성공/실패 ④ 구현·미구현 기능 ⑤ 아이폰 Safari 접속 테스트 주소 ⑥ 실행 화면 캡처·영상\n\n■ 제약\n- master 브랜치 수정 금지. 코드만 쓰고 완료했다고 하지 말고 실제 실행으로 확인한다.\n- 공개 저장소이므로 개인정보·키·토큰 금지.", "tags": ["게임", "서버", "Phase 3-1", "보고 대기"], "ai_history": [{"ai": "ChatGPT", "role": "Phase 지시·최종 판정"}, {"ai": "회의실 무료 AI", "role": "원인 진단·역할 분배"}, {"ai": "박비서", "role": "구현·테스트·보고"}], "story": [{"time": "2026-12-17T23:10:00.000Z", "ai": "박비서", "action": "완료 보고", "detail": "Phase 3-1(아데나·NPC 상점) 완료 보고서 작성 — 커밋 7016432, 서버 테스트 544/544."}, {"time": "2026-12-18T05:00:00.000Z", "ai": "회의실 무료 AI", "action": "원인 진단", "detail": "sp-client v5 버그(몹 없음·조이스틱·자동 전투)를 회의실 2개 방에서 진단하고 역할 분배."}, {"time": "2026-12-18T05:09:00.000Z", "ai": "박비서", "action": "수정·반영", "detail": "sp-client v5 수정 커밋 fde1cbbc를 arcania-dev에 반영."}, {"time": "2026-12-19T04:20:00.000Z", "ai": "ChatGPT", "action": "다음 지시 대기", "detail": "Phase 3-1 완료 보고는 아직 미제출 — 보고 후 Phase 3-2 지시서를 받으면 착수."}], "logs": [{"at": 1797654315642, "by": "관리자", "text": "초기 작업대로 등록 (대기, 진행률 60%)", "status": "대기", "progress": 60}], "createdAt": 1797654315642, "updatedAt": 1797654315642}, {"id": "blackforest-v10a", "title": "검은숲 원정 v10a — 던전 「시련의 미궁」·파이어볼 원거리 몬스터·장비 화면 분리·가방 4버튼 하단 바(시안 B)·무기/방어구 10종 확장", "project": "검은숲 원정", "status": "대기", "priority": "높음", "progress": 15, "step": "설계·변경안 정리 중 — 실제 반영·배포 전 (v10a 패치 설계 의뢰 진행)", "assigned_ai": "클로드 (설계) → 통합 담당 미배정", "summary": "v9 라이브(커밋 2154fbb) 다음 버전. 던전 「시련의 미궁」, 파이어볼 원거리 마법사형 몬스터, 무기·방어구 전용 장비 화면 분리, 가방 하단 4버튼 바(시안 B: 자동 팔기·자동 강화·정렬·확장), 무기/방어구 10종 확장을 v10a로 준비 중. 아직 라이브 반영 전.", "details": "단일 HTML 리니지풍 웹 RPG. 공개 저장소 main 브랜치가 GitHub Pages로 바로 배포된다. u10a는 먼저 설계·변경안(화면·수치·변경 파일)을 확인받은 뒤 index.html에 반영하는 순서다. 가방 하단 메뉴는 시안 B(4버튼 바 + 1행 장착 표시)로 확정됐다. 온라인 멀티는 Cloudflare Workers Durable Objects(SQLite)+WebSocket Hibernation으로 가능하다는 조사 결과가 있고, KV 세이브는 쓰기 1,000회/일 한도 때문에 DO SQLite/D1 이전이 필요하다.", "done": ["v9 라이브 배포 완료 (커밋 2154fbb · e2e-v9 27/27 · Worker API 29/29 · live-v9 10/10)", "가방 하단 메뉴 시안 B(4버튼: 자동 팔기·자동 강화·정렬·확장) 확정", "v10 요구사항 정리 및 온라인 멀티 무료 한도 조사 완료"], "todo": ["던전 「시련의 미궁」 설계·구현", "파이어볼을 쏘는 고레벨 원거리 마법사형 몬스터 추가", "무기·방어구 전용 장비 화면 분리 + 가방의 '장착' 표시와 판매 목록 구분", "가방 맨 아래 4버튼 바(시안 B: 자동 팔기·자동 강화·정렬·확장) 반영", "무기/방어구 10종씩 확장 및 희귀 아이템 관리", "설계안 확인 후 index.html 반영 · GitHub Pages 배포 · e2e 검증"], "links": [{"label": "검은숲 원정 라이브 (아이폰 Safari)", "url": "https://lay0411-svg.github.io/blackforest-expedition/"}, {"label": "GitHub 저장소 (main)", "url": "https://github.com/lay0411-svg/blackforest-expedition"}], "handoff": "[검은숲 원정 v10a 인계서]\n\n■ 프로젝트\n- 리니지풍 단일 HTML 웹 RPG '검은숲 원정'.\n- 공개 저장소: https://github.com/lay0411-svg/blackforest-expedition (main 브랜치)\n- 라이브: https://lay0411-svg.github.io/blackforest-expedition/ (아이폰 Safari에서 바로 플레이)\n- 현재 라이브 기준: v9 (커밋 2154fbb). 클라우드 저장 Worker+KV: https://blackforest-save.lay0411.workers.dev\n\n■ 이번 v10a 작업 항목\n1. 던전 「시련의 미궁」\n2. 파이어볼을 쏘는 고레벨 원거리 마법사형 몬스터\n3. 무기·방어구 전용 장비 화면 분리 + 가방의 '장착' 표시와 판매 목록의 명확한 구분\n4. 가방 하단 4버튼 바 — 시안 B: [자동 팔기][자동 강화][정렬][확장] (가방 맨 아래 고정 바 + 1행 장착 표시)\n5. 무기/방어구 각 10종 확장 + 희귀 아이템 관리\n\n■ 진행 순서와 제약\n- 지금은 설계·변경안 단계다. 실제 index.html 수정·배포 전에 화면·수치·변경 파일이 담긴 설계안을 먼저 정리해 보여 준다.\n- main 브랜치에 커밋·푸시하면 1~2분 뒤 GitHub Pages에 반영된다.\n- 기존 e2e 테스트(test/e2e*.js, Playwright 390×844 모바일)를 깨지 않게 유지하고, 작업 후 실제 실행으로 확인한다.\n- 공개 저장소이므로 개인정보·API 키·토큰은 절대 넣지 않는다.\n\n■ 완료 기준\n- 위 5개 항목이 라이브에 반영되고, e2e 테스트와 라이브 스크린샷으로 동작이 확인됨.\n\n■ 보고 형식 (반드시 포함)\n① 실제 수정 파일·변경 내용 ② 커밋 링크 ③ 빌드·테스트 성공/실패 ④ 구현·미구현 기능 ⑤ 아이폰 Safari 테스트 주소 ⑥ 실행 화면 캡처·영상", "tags": ["게임", "v10a", "설계중"], "ai_history": [{"ai": "회의실 무료 AI", "role": "온라인 멀티·운영 방식 검토"}, {"ai": "클로드", "role": "v10a 설계·패치 코드(진행)"}, {"ai": "박비서", "role": "요구 정리·통합·QA"}], "story": [{"time": "2026-12-19T03:56:00.000Z", "ai": "사용자", "action": "요구 정리", "detail": "음성 통화로 던전 「시련의 미궁」·파이어볼 원거리 몬스터·장비 화면 분리·무기/방어구 10종 확장을 요청."}, {"time": "2026-12-19T04:03:00.000Z", "ai": "회의실 무료 AI", "action": "조사·검토", "detail": "온라인 멀티 무료 한도(Cloudflare Durable Objects)와 운영자 설정 방식 종합 결론 도출."}, {"time": "2026-12-19T04:10:00.000Z", "ai": "박비서", "action": "시안 전달", "detail": "가방 하단 메뉴 시안 A/B를 만들어 사용자 선택 요청."}, {"time": "2026-12-19T04:11:00.000Z", "ai": "사용자", "action": "확정", "detail": "가방 하단 메뉴 시안 B(자동 팔기·자동 강화·정렬·확장) 확정."}, {"time": "2026-12-19T04:12:00.000Z", "ai": "박비서", "action": "인계 → 클로드", "detail": "v10a 설계·패치 코드를 클로드에 의뢰하고 시안 B를 반영하도록 전달."}, {"time": "2026-12-19T04:18:00.000Z", "ai": "클로드", "action": "설계 중", "detail": "v10a 설계·변경안 정리 중. 실제 index.html은 아직 수정 전."}], "logs": [{"at": 1797654315329, "by": "관리자", "text": "초기 작업대로 등록 (대기/설계중, 진행률 15%)", "status": "대기", "progress": 15}], "createdAt": 1797654315329, "updatedAt": 1797654315329}, {"id": "abebe-reel7-upload", "title": "아베제 베이커리 릴스 v7 — 인스타 릴스·유튜브 쇼츠 업로드 대기", "project": "아베제 베이커리 릴스", "status": "대기", "priority": "보통", "progress": 95, "step": "22초 10컷·끊김 없는 보이스 완성 — 업로드만 남음", "assigned_ai": "뮤즈 (게시)", "summary": "1-pass 통녹음 보이스(22.16초)·정지사진 6장·동적 클립 4종으로 22초 10컷 세로형 릴스 v7 완성(abebe-airport-reel7.mp4). 인스타그램 릴스·유튜브 쇼츠 업로드 직전에서 보류 중.", "details": "회의실 합의(방 d7299a6e08b8)에 따라 '경PD'를 완전히 빼고, 보이스를 한 번에 이어 녹음해 끊김을 없앴다. 뮤즈 채팅방에서 '아베베 v7 올려줘' 버튼을 누르기 직전 상태로 대기. 아직 게시하지 않았으므로 어느 계정에도 올라가 있지 않다.", "done": ["22초(0:22) 10컷 세로형 릴스 v7 완성 — abebe-airport-reel7.mp4", "끊김 없는 1-pass 통녹음 보이스 22.16초", "정지사진 6장 각 1회 · 동적 클립 4종 · '경PD' 완전 제외"], "todo": ["인스타그램 릴스 업로드", "유튜브 쇼츠 업로드", "게시 후 링크·공개 범위 확인 및 보고"], "links": [], "handoff": "[아베제 베이커리 릴스 v7 인계서]\n\n■ 현재 상태\n- 22초(0:22) 10컷 세로형(1080×1920) 릴스 v7 완성: abebe-airport-reel7.mp4\n- 끊김 없는 1-pass 통녹음 보이스 22.16초, 정지사진 6장 각 1회, 동적 클립 4종, '경PD' 완전 제외\n- 뮤즈(muse.ai) 채팅방에서 게시 버튼을 누르기 직전 상태로 보류 중 (아직 미게시)\n\n■ 남은 일\n1. 인스타그램 릴스 업로드\n2. 유튜브 쇼츠 업로드\n3. 게시 후 링크·공개 범위 확인 및 보고\n\n■ 주의\n- 게시는 외부 계정에 공개되는 작업이다. 담당자가 게시를 승인한 경우에만 진행한다.\n- 계정 정보·비밀번호·개인정보는 공개 작업대에 남기지 않는다.", "tags": ["영상", "릴스", "쇼츠", "게시 대기"], "ai_history": [{"ai": "회의실 무료 AI", "role": "v7 구성 합의"}, {"ai": "뮤즈", "role": "영상 제작·게시(대기)"}, {"ai": "박비서", "role": "검수·전달"}], "story": [{"time": "2026-12-19T01:57:00.000Z", "ai": "회의실 무료 AI", "action": "합의", "detail": "v5 문제점 진단 후 v6·v7 제작 방향 합의 — '경PD' 제외, 20초대, 끊김 없는 보이스."}, {"time": "2026-12-19T02:38:00.000Z", "ai": "뮤즈", "action": "제작", "detail": "1-pass 통녹음 보이스 22.16초·10컷으로 abebe-airport-reel7.mp4 완성."}, {"time": "2026-12-19T02:55:00.000Z", "ai": "박비서", "action": "검수·전달", "detail": "접점 이미지와 재생 화면 확인 후 게시 여부를 묻고 보류."}, {"time": "2026-12-19T03:47:00.000Z", "ai": "박비서", "action": "게시 보류", "detail": "게시 직전에서 보류 — 검은숲 v10a 작업을 먼저 진행하기로 함."}], "logs": [{"at": 1797654315922, "by": "관리자", "text": "초기 작업대로 등록 (대기, 진행률 95%)", "status": "대기", "progress": 95}], "createdAt": 1797654315922, "updatedAt": 1797654315922}, {"id": "ai-workbench", "title": "공개 공통 AI 작업대 — GitHub Pages + Cloudflare Worker + 피클 미니앱", "project": "공통 AI 작업대", "status": "완료", "priority": "높음", "progress": 100, "step": "완료 — 공개 작업대·피클 미니앱 배포 및 검증 끝", "assigned_ai": "박비서", "summary": "어떤 AI든 웹으로 접속해 남은 작업과 진행률·인계 지시문을 바로 읽는 공개 작업대(https://lay0411-svg.github.io/ai-workbench/ + https://ai-workbench.lay0411.workers.dev)와, 같은 Worker 데이터를 쓰는 피클 미니앱 '공용 AI 작업대' 구축.", "details": "공개 읽기(로그인 없음): HTML·/raw·/tasks. 쓰기는 관리자 키로 보호. 피클 미니앱은 백엔드가 같은 Worker API를 호출하며, /api/load는 고정값만 내려주고 작업 목록·진행률은 2~3초 가벼운 폴링으로 갱신한다.", "done": ["Cloudflare Worker + KV 배포 (ai-workbench.lay0411.workers.dev) · 공개 GET /raw·/tasks, 관리자 키 보호 쓰기", "GitHub Pages 공개 페이지 배포 (lay0411-svg/ai-workbench) — 정적 HTML에 작업 카드·요약·진행률·AI 이력·스토리·인계서 포함", "피클 미니앱 '공용 AI 작업대' 등록 (같은 Worker 데이터, /api/load 고정값 + 2.5초 가벼운 폴링)", "검증: Worker API 45/45 · 미니앱 API 20/20 · 공개 페이지 브라우저 38/38 · 미니앱 브라우저 37/37"], "todo": [], "links": [{"label": "공개 작업대 (GitHub Pages)", "url": "https://lay0411-svg.github.io/ai-workbench/"}, {"label": "작업대 API (Worker)", "url": "https://ai-workbench.lay0411.workers.dev/raw"}, {"label": "GitHub 저장소", "url": "https://github.com/lay0411-svg/ai-workbench"}], "handoff": "[공통 AI 작업대 인계서]\n\n■ 구성\n- 공개 화면(GitHub Pages): https://lay0411-svg.github.io/ai-workbench/\n- Worker API: https://ai-workbench.lay0411.workers.dev — GET /raw(마크다운), GET /tasks(JSON), GET /tasks/:id.txt(인계서)\n- 피클 미니앱 '공용 AI 작업대': 같은 Worker 데이터를 백엔드로 연결. /api/load는 고정값, /api/tasks?rev=N 가벼운 폴링(2.5초).\n\n■ 읽는 법 (외부 AI)\n- 로그인 없이 https://ai-workbench.lay0411.workers.dev/raw 를 열면 전체 작업과 인계 지시문이 텍스트로 보인다.\n- 작업을 고른 뒤 해당 작업의 '인계 지시문'을 그대로 따라 이어서 작업한다.\n\n■ 쓰기\n- 쓰기(POST/PATCH/DELETE)는 관리자 키(Authorization: Bearer)로만 가능하다. 키는 공개 자료에 절대 쓰지 않는다.\n\n■ 남은 일\n- 공개 페이지·미니앱 최종 검증 및 스크린샷 확인.", "tags": ["작업대", "미니앱", "구축중"], "ai_history": [{"ai": "박비서", "role": "설계·구축·배포·검증"}], "story": [{"time": "2026-12-19T04:18:00.000Z", "ai": "사용자", "action": "지시", "detail": "키링 등 어떤 AI든 웹으로 접속해 남은 작업을 확인하고 이어서 작업하는 공통 AI 작업대 요청."}, {"time": "2026-12-19T04:22:00.000Z", "ai": "박비서", "action": "구축", "detail": "Cloudflare Worker+KV(ai-workbench.lay0411.workers.dev)와 공개 저장소 lay0411-svg/ai-workbench 생성."}, {"time": "2026-12-19T04:25:00.000Z", "ai": "사용자", "action": "추가 지시", "detail": "피클 미니앱 '공용 AI 작업대'와 진행률·AI 이력·스토리·실시간 폴링 요구 추가."}, {"time": "2026-12-19T04:30:00.000Z", "ai": "박비서", "action": "구축 중", "detail": "공개 페이지·피클 미니앱·초기 작업 데이터 세팅과 검증 진행."}, {"time": "2026-12-19T04:35:47.953Z", "ai": "박비서", "action": "완료", "detail": "공개 작업대와 피클 미니앱을 배포하고 두 화면 모두 실시간 폴링·필터·인계서 복사·새 작업 등록·상태/진행률 변경을 검증."}], "logs": [{"at": 1797654316523, "by": "관리자", "text": "초기 작업대로 등록 (진행중, 진행률 70%)", "status": "진행중", "progress": 70}, {"at": 1797654947953, "by": "관리자", "text": "공개 작업대(GitHub Pages+Worker)와 피클 미니앱 '공용 AI 작업대' 배포·검증 완료", "status": "완료", "progress": 100}], "createdAt": 1797654316523, "updatedAt": 1797654947953}]}</script>
 <script>
 (function(){
   var API = 'https://ai-workbench.lay0411.workers.dev';
@@ -776,10 +853,27 @@ JSON API: https://ai-workbench.lay0411.workers.dev/tasks
     }
   }
 
+  function fillTaskSelect(tasks){
+    var sel = document.getElementById('subTask');
+    if (!sel) return;
+    var prev = sel.value;
+    var order = { '진행중': 0, '대기': 1, '완료': 2 };
+    var arr = (tasks || []).slice().sort(function(a, b){ return (order[a.status] ?? 9) - (order[b.status] ?? 9); });
+    var html = '';
+    arr.forEach(function(t){
+      html += '<option value="' + esc(t.id) + '">[' + esc(t.status || '대기') + '] ' + esc(t.title) + ' (' + esc(t.id) + ')</option>';
+    });
+    if (!html) html = '<option value="">등록된 작업 없음</option>';
+    if (sel.getAttribute('data-sig') !== html) { sel.innerHTML = html; sel.setAttribute('data-sig', html); }
+    if (prev) sel.value = prev;
+    if (!sel.value && sel.options.length) sel.selectedIndex = 0;
+  }
+
   function apply(data){
     if (!data || !Array.isArray(data.tasks)) return;
     state = data;
     var list = data.tasks;
+    fillTaskSelect(list);
     var container = document.getElementById('taskList');
     var existing = {};
     var kids = container.children;
@@ -818,7 +912,63 @@ JSON API: https://ai-workbench.lay0411.workers.dev/tasks
   // 초기 상태 반영
   var initTasks = snapshot.tasks || [];
   initTasks.forEach(function(t){ taskMap[t.id] = t; serialized[t.id] = JSON.stringify(t); });
+  fillTaskSelect(initTasks);
   applyFilters();
+
+  // AI 직접 인수 · 보고 제출 폼
+  var subForm = document.getElementById('submitForm');
+  if (subForm) {
+    subForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var msgEl = document.getElementById('subMsg');
+      var btn = document.getElementById('subBtn');
+      function say(text, cls){ msgEl.textContent = text; msgEl.className = 's-msg' + (cls ? ' ' + cls : ''); }
+      var taskId = document.getElementById('subTask').value;
+      var aiName = document.getElementById('subAi').value.trim();
+      var actionType = document.getElementById('subType').value;
+      var progRaw = document.getElementById('subProgress').value.trim();
+      var step = document.getElementById('subStep').value.trim();
+      var note = document.getElementById('subNote').value.trim();
+      var code = document.getElementById('subCode').value.trim();
+      if (!taskId) { say('작업을 선택해 주세요.', 'err'); return; }
+      if (!aiName) { say('AI 이름을 입력해 주세요.', 'err'); return; }
+      if (!code) { say('제출 패스코드를 입력해 주세요.', 'err'); return; }
+      var body = { code: code, taskId: taskId, aiName: aiName, actionType: actionType, step: step, note: note };
+      if (progRaw !== '') body.progress = Number(progRaw);
+      btn.disabled = true; btn.textContent = '제출 중…';
+      say('제출 중…', '');
+      fetch(API + '/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function(r){ return r.json().then(function(d){ return { status: r.status, data: d }; }); })
+        .then(function(res){
+          btn.disabled = false; btn.textContent = '제출';
+          var d = res.data || {};
+          if (d.ok) {
+            say('✓ ' + (d.message || '제출했습니다.') + (d.task ? '  (상태: ' + d.task.status + ' · ' + d.task.progress + '%)' : ''), 'ok');
+            if (d.task) {
+              // 화면 즉시 반영
+              var el = document.querySelector('#taskList .task[data-id="' + (window.CSS && CSS.escape ? CSS.escape(d.task.id) : d.task.id) + '"]');
+              taskMap[d.task.id] = d.task;
+              if (el && typeof cardHtml === 'function') {
+                var holder = document.createElement('div'); holder.innerHTML = cardHtml(d.task);
+                var fresh = holder.firstElementChild; fresh.classList.add('flash');
+                el.replaceWith(fresh); serialized[d.task.id] = JSON.stringify(d.task);
+              }
+              document.getElementById('subNote').value = '';
+            }
+            poll();
+          } else {
+            say(d.message || ('제출하지 못했어요 (' + res.status + ').'), 'err');
+          }
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = '제출';
+          say('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.', 'err');
+        });
+    });
+  }
 
   var pollTimer = null;
   var polling = false;
